@@ -9,7 +9,11 @@ Author: **Kaveri** — License: **MIT**
 Don't want to build it? Grab a binary from [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest):
 
 - **Installer** `TranscodeStudio-Classic-1.0.0-setup-win64.exe` — bundles ffmpeg, install and run
-- **Portable** `...portable-part1of2.zip` + `...part2of2.zip` — keep both parts in one folder and extract part 1
+- **Portable** `TranscodeStudio-Classic-1.0.0-win64-portable.zip` — extract and run, nothing written to the registry
+
+## AI-generated content disclosure
+
+The source code, UI strings, i18n files, documentation and release notes in this repository were for the most part generated and iterated by an AI (Doubao) under **Kaveri**'s direction, review and real-device testing. Kaveri defined the requirements, made the parameter trade-offs, verified every change on real hardware (including actual Nokia phones) and decided what stayed. The AI wrote the code, assembled the ffmpeg command lines, reworked the UI and maintained the docs. Expect accordingly AI-flavoured code and reasoning if you fork it.
 
 ## Two builds
 

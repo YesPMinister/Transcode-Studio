@@ -11,7 +11,11 @@
 不想自己编译就去 [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest)：
 
 - **安装版** `TranscodeStudio-Classic-1.0.0-setup-win64.exe`：自带 ffmpeg，装完即用
-- **绿色版** `...portable-part1of2.zip` + `...part2of2.zip`：两个分卷必须放同一目录，解压 part1
+- **绿色版** `TranscodeStudio-Classic-1.0.0-win64-portable.zip`：解压即用，不写注册表
+
+## AI 生成声明
+
+本仓库的源码、界面文案、i18n 文本、文档和发布说明，主体由 AI（豆包 / Doubao）在 **Kaveri** 的指令、评审和实机验证下生成并迭代。分工是：Kaveri 定需求、定参数取舍、在真机和诺基亚上验证结果并决定每一处改动的去留；AI 负责写代码、拼 ffmpeg 命令行、改界面和补文档。因此代码风格和判断依据会带有明显的 AI 痕迹，二次开发时请按需自行复核。
 
 ## 两个版本
 
