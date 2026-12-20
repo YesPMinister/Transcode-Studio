@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>TranscodeStudio</RootNamespace>
+    <AssemblyName>TranscodeStudio</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\TranscodeStudio.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Kaveri</Authors>
+    <Company>Kaveri</Company>
+    <Product>Transcode Studio</Product>
+    <Copyright>© 2026 Kaveri</Copyright>
+    <Description>ffmpeg 转码前端，面向诺基亚 N81 等老设备</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260317003" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.1721" />
+  </ItemGroup>
+
+  <!-- 语言文件跟着 exe 走：仓库里改的是源头，bin 里那份是运行时真源（PreserveNewest，手改 bin 不会被打回） -->
+  <ItemGroup>
+    <Content Include="i18n\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- 窗口图标要从文件读（AppWindow.SetIcon），所以 ico 也复制一份到输出目录 -->
+  <ItemGroup>
+    <Content Include="Assets\TranscodeStudio.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

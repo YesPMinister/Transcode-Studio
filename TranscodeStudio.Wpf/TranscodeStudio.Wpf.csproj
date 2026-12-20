@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TranscodeStudio</AssemblyName>
+    <RootNamespace>TranscodeStudio</RootNamespace>
+    <ApplicationIcon>Assets\TranscodeStudio.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Kaveri</Authors>
+    <Company>Kaveri</Company>
+    <Product>Transcode Studio</Product>
+    <Copyright>© 2026 Kaveri</Copyright>
+    <Description>ffmpeg 转码前端（.NET Framework 4.8 / WPF 兼容版），面向诺基亚 N81 等老设备</Description>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- net48 的 WPF 代码里大量用了可空注解，静态分析的这几条对功能无意义，静音 -->
+    <NoWarn>$(NoWarn);CS8618;CS8601;CS8600;CS8603;CS8604;CS8625</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 编码参数模型与 WinUI 版共用同一份源码，避免两套逻辑漂移 -->
+    <Compile Include="..\TranscodeStudio\Models\EncodeProfile.cs" Link="Models\EncodeProfile.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\TranscodeStudio.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 语言文件跟着 exe 走，方便用户直接改文案；同时内嵌一份，json 丢了也不会露出键名 -->
+    <EmbeddedResource Include="i18n\*.json">
+      <LogicalName>TranscodeStudio.i18n.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <None Include="i18n\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="使用说明.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="LICENSE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="THIRD-PARTY-NOTICES.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

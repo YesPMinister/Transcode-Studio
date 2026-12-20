@@ -1,0 +1,17 @@
+# 构建产物
+bin/
+obj/
+dist/
+stage/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.Cache
+
+# 杂项
+*.log
+Thumbs.db
+desktop.ini
