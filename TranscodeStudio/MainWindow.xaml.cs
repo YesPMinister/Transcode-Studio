@@ -442,14 +442,32 @@ public sealed partial class MainWindow : Window
         BfBox.IsEnabled = !xvid;
         X264ParamsBox.IsEnabled = !xvid;
 
+        // XviD 走 mpeg4 编码器，这三项是 x264 专有的，禁掉免得以为调了有用
+        KeyIntBox.IsEnabled = !xvid;
+        WeightPCombo.IsEnabled = !xvid;
+        DeblockCheck.IsEnabled = !xvid;
+
         QualityLabel.Text = Localization.T(xvid ? "label.qv" : "label.crf");
         ToolTipService.SetToolTip(QualityHint, Localization.T(xvid ? "hint.qv" : "hint.crf"));
 
         CrfBox.Minimum = xvid ? 1 : 0;
         CrfBox.Maximum = xvid ? 31 : 51;
 
-        if (double.IsNaN(CrfBox.Value) || CrfBox.Value < CrfBox.Minimum || CrfBox.Value > CrfBox.Maximum)
+        // CRF 和 qv 语义不同：CRF 18 换到 XviD 就是 qv 18，直接糊成马赛克。
+        // 只有落在目标编码器合理档位内才沿用，否则回到推荐值。
+        if (double.IsNaN(CrfBox.Value))
+        {
             CrfBox.Value = xvid ? 3 : 18;
+        }
+        else if (xvid)
+        {
+            if (CrfBox.Value < 1 || CrfBox.Value > 8)
+                CrfBox.Value = 3;
+        }
+        else if (CrfBox.Value < 9 || CrfBox.Value > 51)
+        {
+            CrfBox.Value = 18;
+        }
 
         // 换编码器就把容器和音轨拨到这款编码器的推荐组合，之后用户自己改
         if (ContainerCombo.Items.Count == 3)
@@ -457,6 +475,9 @@ public sealed partial class MainWindow : Window
 
         if (AudioModeCombo.Items.Count == 3)
             AudioModeCombo.SelectedIndex = xvid ? 1 : 0;
+
+        // 码率那块的可编辑状态依赖编码器（XviD 质量模式不吃 maxrate/bufsize）
+        UpdateRateUi();
     }
 
     /// <summary>切码率模式时，质量档位和 maxrate 跟目标码率互斥，别让人以为改了有用。</summary>
@@ -466,13 +487,16 @@ public sealed partial class MainWindow : Window
             return;
 
         var cbr = RateModeCombo.SelectedIndex == 1;
+        var xvid = CodecCombo?.SelectedIndex == 1;
 
         CrfBox.IsEnabled = !cbr;
-        MaxRateBox.IsEnabled = !cbr;
         TargetRateBox.IsEnabled = cbr;
 
+        // XviD 的质量模式是纯 qscale，给了 maxrate 反而把 qscale 顶掉（实测 q3 → q13）
+        MaxRateBox.IsEnabled = !cbr && !xvid;
+
         if (BufSizeBox is not null)
-            BufSizeBox.IsEnabled = true;   // CBR 下 bufsize 仍然有用，留空按目标码率 ×2
+            BufSizeBox.IsEnabled = !xvid || cbr;   // CBR 下 bufsize 仍然有用；XviD 质量模式无效
     }
 
     // ---------- 预设 ----------

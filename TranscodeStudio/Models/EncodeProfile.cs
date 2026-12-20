@@ -345,20 +345,11 @@ public sealed class EncodeProfile
             }
             else
             {
+                // 只给 qscale。实测 mpeg4 编码器只要看到 -maxrate/-bufsize，就会切到
+                // 自己的码率控制，把 qscale 3 实际跑成 q=13（体积从 23MB 掉到 6MB，
+                // 画面直接糊掉）。所以质量模式下峰值限制一律不写，要限峰值请用固定码率。
                 a.Add("-qscale:v");
                 a.Add(q.ToString("0.##", CultureInfo.InvariantCulture));
-
-                if (!string.IsNullOrWhiteSpace(MaxRate))
-                {
-                    a.Add("-maxrate");
-                    a.Add(MaxRate.Trim());
-                }
-
-                if (!string.IsNullOrWhiteSpace(BufSize))
-                {
-                    a.Add("-bufsize");
-                    a.Add(BufSize.Trim());
-                }
             }
         }
         else
@@ -413,7 +404,9 @@ public sealed class EncodeProfile
                 a.Add(((int)BFrames).ToString(CultureInfo.InvariantCulture));
             }
 
-            if (Refs >= 0)
+            // refs：x264 最小只认 1，传 0 会被静默 clamp 成 1（实测 -refs 0 与 -refs 1
+            // 输出字节完全一致），所以低于 1 索性不写，免得日志里留个误导人的参数
+            if (Refs >= 1)
             {
                 a.Add("-refs");
                 a.Add(((int)Refs).ToString(CultureInfo.InvariantCulture));

@@ -43,7 +43,9 @@ public static class BitrateAnalyzer
                      {
                          "-v", "error",
                          "-select_streams", "v:0",
-                         "-show_entries", "packet=pts_time,size",
+                         // AVI 里的 H.264 包只有 dts、没有 pts（实测 pts_time 是空串），
+                         // 两个都取回来，缺 pts 时退回 dts，否则整段统计会是空的
+                         "-show_entries", "packet=pts_time,dts_time,size",
                          "-of", "json",
                          filePath
                      })
@@ -77,14 +79,15 @@ public static class BitrateAnalyzer
 
             foreach (var packet in packets.EnumerateArray())
             {
-                if (!packet.TryGetProperty("pts_time", out var t) ||
-                    !packet.TryGetProperty("size", out var s))
+                if (!packet.TryGetProperty("size", out var s))
                 {
                     continue;
                 }
 
-                var ts = t.GetString();
-                if (!double.TryParse(ts, NumberStyles.Float, CultureInfo.InvariantCulture, out var time))
+                // pts 优先；容器不给 pts 时用 dts（AVI + H.264 就属于这种，
+                // ffprobe 会把缺失的 pts_time 写成 "N/A"，所以解析失败也要退回 dts）
+                if (!TryTime(packet, "pts_time", out var time) &&
+                    !TryTime(packet, "dts_time", out time))
                     continue;
 
                 if (!long.TryParse(s.GetString(), out var size))
@@ -146,6 +149,19 @@ public static class BitrateAnalyzer
         {
             return null;
         }
+    }
+
+    /// <summary>读包的时间戳。ffprobe 对缺失的 pts/dts 会写 "N/A"，这种也算没有。</summary>
+    private static bool TryTime(JsonElement packet, string name, out double value)
+    {
+        value = 0;
+        if (!packet.TryGetProperty(name, out var prop))
+            return false;
+
+        var text = prop.GetString();
+        return !string.IsNullOrWhiteSpace(text) &&
+               !text.Equals("N/A", StringComparison.OrdinalIgnoreCase) &&
+               double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
     }
 
     /// <summary>把 "2200k" / "2M" / "2200000" 统一换算成 kbps。</summary>

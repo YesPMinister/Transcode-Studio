@@ -40,7 +40,7 @@ namespace TranscodeStudio.Services
                     {
                         "-v", "error",
                         "-select_streams", "v:0",
-                        "-show_entries", "packet=pts_time,size",
+                        "-show_entries", "packet=pts_time,dts_time,size",
                         "-of", "json",
                         filePath
                     }),
@@ -116,13 +116,19 @@ namespace TranscodeStudio.Services
                 if (packet == null)
                     continue;
 
-                object rawTime;
+                object rawTime = null;
                 object rawSize;
 
-                if (!packet.TryGetValue("pts_time", out rawTime) || !packet.TryGetValue("size", out rawSize))
+                if (!packet.TryGetValue("size", out rawSize))
                     continue;
 
-                var time = ToDouble(rawTime);
+                // pts 优先；AVI 里的 H.264 包只有 dts（pts_time 输出 "N/A"），这时退回 dts
+                double? time = null;
+                if (packet.TryGetValue("pts_time", out rawTime))
+                    time = ToDouble(rawTime);
+                if (time == null && packet.TryGetValue("dts_time", out rawTime))
+                    time = ToDouble(rawTime);
+
                 var size = ToDouble(rawSize);
 
                 if (time == null || size == null)

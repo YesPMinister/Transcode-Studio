@@ -135,6 +135,9 @@ namespace TranscodeStudio
                 };
             }
 
+            // 默认展开的那几组在构造阶段还没生成视觉树，等窗口真正加载完再刷一遍
+            Loaded += (sender, e) => ApplyTexts(this);
+
             StateChanged += (sender, e) =>
             {
                 var path = MaxButton.Content as System.Windows.Shapes.Path;
@@ -442,8 +445,18 @@ namespace TranscodeStudio
             CrfBox.Minimum = xvid ? 1 : 0;
             CrfBox.Maximum = xvid ? 31 : 51;
 
-            if (CrfBox.Value < CrfBox.Minimum || CrfBox.Value > CrfBox.Maximum)
-                CrfBox.Value = xvid ? 3 : 18;
+            // CRF 和 qv 是两套完全不同的语义：CRF 18 换到 XviD 就是 qv 18，糊成马赛克。
+            // 所以只在“数值落在目标编码器的合理档位内”时才沿用，否则给回推荐档。
+            if (xvid)
+            {
+                if (CrfBox.Value < 1 || CrfBox.Value > 8)
+                    CrfBox.Value = 3;
+            }
+            else
+            {
+                if (CrfBox.Value < 9 || CrfBox.Value > 51)
+                    CrfBox.Value = 18;
+            }
 
             // 换编码器就把容器和音轨拨到这款编码器的推荐组合，之后用户自己改
             if (ContainerCombo.Items.Count == 3)
@@ -451,6 +464,9 @@ namespace TranscodeStudio
 
             if (AudioModeCombo.Items.Count == 3)
                 AudioModeCombo.SelectedIndex = xvid ? 1 : 0;
+
+            // 码率那块的可编辑状态也跟编码器有关（XviD 质量模式不吃 maxrate/bufsize）
+            UpdateRateUi();
         }
 
         /// <summary>切码率模式时，质量档位和 maxrate 跟目标码率互斥，别让人以为改了有用。</summary>
@@ -460,10 +476,16 @@ namespace TranscodeStudio
                 return;
 
             var cbr = RateModeCombo.SelectedIndex == 1;
+            var xvid = CodecCombo?.SelectedIndex == 1;
 
             CrfBox.IsEnabled = !cbr;
-            MaxRateBox.IsEnabled = !cbr;
             TargetRateBox.IsEnabled = cbr;
+
+            // XviD 的质量模式是纯 qscale，mpeg4 一看到 maxrate/bufsize 就会把 qscale
+            // 顶掉（实测 q3 跑成 q13），所以这两项只在 x264，或 XviD 的固定码率下才有意义
+            MaxRateBox.IsEnabled = !cbr && !xvid;
+            if (BufSizeBox != null)
+                BufSizeBox.IsEnabled = !xvid || cbr;
         }
 
         private void SourceTypeCombo_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
