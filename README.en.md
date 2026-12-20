@@ -6,10 +6,14 @@ Author: **Kaveri** — License: **MIT**
 
 ## Download
 
-Don't want to build it? Grab a binary from [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest):
+Don't want to build it? Grab a binary from [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest) — both builds ship there:
 
-- **Installer** `TranscodeStudio-Classic-1.0.0-setup-win64.exe` — bundles ffmpeg, install and run
-- **Portable** `TranscodeStudio-Classic-1.0.0-win64-portable.zip` — extract and run, nothing written to the registry
+| Build | Installer | Portable | OS |
+|---|---|---|---|
+| Main (WinUI 3) | `TranscodeStudio-1.0.0-setup-x64.exe` | `TranscodeStudio-1.0.0-win-x64-portable.zip` | Win10 1809+ |
+| Classic (WPF) | `TranscodeStudio-Classic-1.0.0-setup-win64.exe` | `TranscodeStudio-Classic-1.0.0-win64-portable.zip` | Win7 SP1+ |
+
+The portable zips are extract-and-run, nothing written to the registry; the installers bundle ffmpeg and work right after install.
 
 ## AI-generated content disclosure
 
