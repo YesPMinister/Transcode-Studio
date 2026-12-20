@@ -4,6 +4,13 @@ An FFmpeg front-end for old phones. It takes modern video and turns it into 320�
 
 Author: **Kaveri** — License: **MIT**
 
+## Download
+
+Don't want to build it? Grab a binary from [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest):
+
+- **Installer** `TranscodeStudio-Classic-1.0.0-setup-win64.exe` — bundles ffmpeg, install and run
+- **Portable** `...portable-part1of2.zip` + `...part2of2.zip` — keep both parts in one folder and extract part 1
+
 ## Two builds
 
 Both share the same parameter model (`Models/EncodeProfile.cs`).

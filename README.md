@@ -6,6 +6,13 @@
 
 ![界面](docs/screenshot-wpf.png)
 
+## 下载
+
+不想自己编译就去 [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest)：
+
+- **安装版** `TranscodeStudio-Classic-1.0.0-setup-win64.exe`：自带 ffmpeg，装完即用
+- **绿色版** `...portable-part1of2.zip` + `...part2of2.zip`：两个分卷必须放同一目录，解压 part1
+
 ## 两个版本
 
 仓库里有两份独立实现，参数模型（`Models/EncodeProfile.cs`）是共用的同一份文件。
