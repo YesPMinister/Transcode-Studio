@@ -8,10 +8,14 @@
 
 ## 下载
 
-不想自己编译就去 [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest)：
+不想自己编译就去 [Releases](https://github.com/YesPMinister/Transcode-Studio/releases/latest)，两个版本都有成品：
 
-- **安装版** `TranscodeStudio-Classic-1.0.0-setup-win64.exe`：自带 ffmpeg，装完即用
-- **绿色版** `TranscodeStudio-Classic-1.0.0-win64-portable.zip`：解压即用，不写注册表
+| 版本 | 安装版 | 绿色版 | 系统 |
+|---|---|---|---|
+| 主力（WinUI 3） | `TranscodeStudio-1.0.0-setup-x64.exe` | `TranscodeStudio-1.0.0-win-x64-portable.zip` | Win10 1809+ |
+| Classic（WPF） | `TranscodeStudio-Classic-1.0.0-setup-win64.exe` | `TranscodeStudio-Classic-1.0.0-win64-portable.zip` | Win7 SP1+ |
+
+绿色版解压即用，不写注册表；安装版自带 ffmpeg，装完直接能跑。
 
 ## AI 生成声明
 
